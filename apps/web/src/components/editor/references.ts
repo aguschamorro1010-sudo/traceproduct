@@ -3,6 +3,7 @@ import {
   buildPublicSnapshot,
   isCompositionList,
   isCountryCode,
+  locales,
   Percentage,
   type LocalizedText,
   type PassportContent,
@@ -52,12 +53,11 @@ export function describeValue(
         .join('\n');
     }
     case 'richText': {
-      const texts = Object.entries(value as LocalizedText).filter(([, text]) => text);
-      return (
-        texts
-          .map(([locale, text]) => `${localeNames[locale as keyof typeof localeNames]}: ${text}`)
-          .join('\n') || 'Vacío'
+      const localized = value as LocalizedText;
+      const texts = locales.flatMap((locale) =>
+        localized[locale] ? [[locale, localized[locale]] as const] : [],
       );
+      return texts.map(([locale, text]) => `${localeNames[locale]}: ${text}`).join('\n') || 'Vacío';
     }
     default:
       return String(value);

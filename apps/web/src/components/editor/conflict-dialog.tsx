@@ -14,9 +14,15 @@ import { describeValue, type References } from './references';
 type Conflict = Extract<SyncState, { phase: 'conflict' }>;
 const PUBLIC = '$publicFields';
 const SOURCES = '$fieldSources';
-const flatten = ({ content, publicFields, fieldSources }: DraftValues) => ({
+/** Required fields are always public: the API adds them, so they are never a choice. */
+const flatten = (
+  { content, publicFields, fieldSources }: DraftValues,
+  template: PassportTemplate,
+) => ({
   ...content,
-  [PUBLIC]: [...publicFields].sort(),
+  [PUBLIC]: template.fields
+    .filter((field) => !field.required && publicFields.includes(field.key))
+    .map((field) => field.key),
   [SOURCES]: fieldSources,
 });
 
@@ -37,9 +43,9 @@ export function ConflictDialog({
   onResolve: (values: DraftValues) => void;
   onClose: () => void;
 }) {
-  const mine = flatten(conflict.mine);
-  const theirs = flatten(valuesOf(conflict.current));
-  const differences = diffDrafts(flatten(conflict.base), mine, theirs);
+  const mine = flatten(conflict.mine, template);
+  const theirs = flatten(valuesOf(conflict.current), template);
+  const differences = diffDrafts(flatten(conflict.base, template), mine, theirs);
   const [choices, setChoices] = useState<Record<string, 'mine' | 'theirs'>>({});
   const choiceOf = ({ field, changedBy }: FieldDifference) =>
     choices[field] ?? (changedBy === 'both' ? undefined : changedBy);

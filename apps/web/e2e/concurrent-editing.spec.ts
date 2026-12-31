@@ -20,6 +20,8 @@ test('two people edit the same draft and both changes survive', async ({ browser
   const dialog = ines.getByRole('dialog', { name: /versión más reciente/ });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Texto de Marco')).toBeVisible();
+  // Only the two fields that somebody changed.
+  await expect(dialog.getByRole('group')).toHaveCount(2);
   await dialog.getByRole('button', { name: 'Guardar combinación' }).click();
   await expect(ines.getByText('Cambios combinados y guardados.')).toBeVisible();
 
