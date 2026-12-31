@@ -45,6 +45,9 @@ CMD ["node", "database/dist/src/cli/migrate.js"]
 
 FROM node:24-bookworm-slim AS web
 WORKDIR /app
+# The public passport page also reads the address while it runs.
+ARG API_URL=http://api:4000
+ENV API_URL=$API_URL
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
 COPY --from=web-build --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=web-build --chown=node:node /app/apps/web/.next/static apps/web/.next/static
