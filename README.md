@@ -8,6 +8,8 @@ approved version, on a phone and without an account.
 > and its rules are product decisions. They do not certify compliance with Regulation (EU)
 > 2024/1781 or any other standard.
 
+![Passport editor with the composition of a T-shirt and a live preview of the public page](docs/images/editor.webp)
+
 ## What it does
 
 - **Catalogue** with search, filters, table and card views, images, variants and batches.
@@ -19,6 +21,26 @@ approved version, on a phone and without an account.
 - **CSV import** that is safe to repeat and explains each rejected row.
 - **Simulated ERP** that can be told to fail, to show retries and the circuit breaker.
 - **History, analytics, exports, QR batches and demonstration plans.**
+
+## Screens
+
+The interface is in Spanish; the public portal is also available in English and Portuguese.
+
+<table>
+  <tr>
+    <td width="70%" valign="top">
+      <strong>Dashboard.</strong> Catalogue, publication state and portal visits.<br /><br />
+      <img src="docs/images/dashboard.webp" alt="Dashboard with totals, a chart of daily visits by QR code and link, and recent passports" />
+      <br /><br />
+      <strong>Two people, one draft.</strong> Nothing is overwritten: each field is compared.<br /><br />
+      <img src="docs/images/conflict.webp" alt="Dialog that compares two versions of a field and asks which one to keep" />
+    </td>
+    <td width="30%" valign="top">
+      <strong>Public portal.</strong> What the QR code opens.<br /><br />
+      <img src="docs/images/portal.webp" alt="Public passport on a phone, with 85 percent cotton and 15 percent polyester" />
+    </td>
+  </tr>
+</table>
 
 ## Run it
 
