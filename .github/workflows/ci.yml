@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  static:
+    name: Format, lint, types and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:unit
+      - name: The committed OpenAPI file matches the code
+        run: npm run openapi:export && git diff --exit-code docs/api/openapi.json
+      - run: npm audit --omit=dev --audit-level=high
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services: &services
+      postgres:
+        image: postgres:18-alpine
+        env:
+          {
+            POSTGRES_USER: traceproduct,
+            POSTGRES_PASSWORD: traceproduct,
+            POSTGRES_DB: traceproduct,
+          }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U traceproduct" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:8-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://traceproduct:traceproduct@127.0.0.1:5432/traceproduct
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run test:integration
+
+  e2e:
+    name: Build and end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: *services
+    env:
+      DATABASE_URL: postgres://traceproduct:traceproduct@127.0.0.1:5432/traceproduct
+      REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+      - run: npm run build:storybook -w @traceproduct/web
+
+  images:
+    name: Container images
+    runs-on: ubuntu-latest
+    needs: [static, integration, e2e]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build every image and start the whole stack
+        run: docker compose up --build --detach --wait --wait-timeout 180 api web worker
+      - name: Smoke test
+        run: |
+          curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000/api/v1/health/ready
+          curl --fail --silent http://localhost:3000/p/TP-000124 | grep -q "Camiseta Luna"
+      - if: failure()
+        run: docker compose logs --no-color

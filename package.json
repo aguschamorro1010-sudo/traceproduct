@@ -1,0 +1,47 @@
+{
+  "name": "traceproduct",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "database",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:libs": "tsc -b",
+    "build": "tsc -b && npm run build -w @traceproduct/web",
+    "typecheck": "tsc -b && npm run typecheck -w @traceproduct/web",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "tsc -b && vitest run --project integration",
+    "test:e2e": "npm run test:e2e -w @traceproduct/web",
+    "test": "tsc -b && vitest run",
+    "db:migrate": "npm run migrate -w @traceproduct/database",
+    "db:seed": "npm run seed -w @traceproduct/database",
+    "openapi:export": "npm run openapi:export -w @traceproduct/api",
+    "services": "node infrastructure/local/services.mjs",
+    "dev": "node infrastructure/local/dev.mjs",
+    "storybook": "npm run storybook -w @traceproduct/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "embedded-postgres": "18.4.0-beta.17",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.6.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@18.4.0-beta.17": true,
+    "esbuild@0.28.2": true
+  }
+}

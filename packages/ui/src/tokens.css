@@ -1,0 +1,74 @@
+/* Exact tokens from the specification, section 04. */
+@theme {
+  --color-*: initial;
+  --color-primary: #126b63;
+  --color-primary-dark: #0b4f49;
+  --color-ink: #182c3a;
+  --color-accent: #bce784;
+  --color-canvas: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-line: #dce5e1;
+  --color-muted: #52645e;
+  --color-success: #18764b;
+  --color-warning: #925900;
+  --color-danger: #b42318;
+  --color-info: #285dc5;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Borders of controls need 3:1 against the surface; --color-line is only for dividers. */
+  --color-control: #7b8c86;
+
+  --font-display: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-*: initial;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 2px;
+  }
+  /* On the dark navigation the information blue lacks contrast. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent);
+  }
+  button:not(:disabled),
+  [role='tab'],
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(24 44 58 / 0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

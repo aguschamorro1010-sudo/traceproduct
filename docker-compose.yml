@@ -1,0 +1,97 @@
+# Local demo: docker compose up --build, then http://localhost:3000
+# The passwords here protect nothing: every port is bound to this computer only.
+name: traceproduct
+
+x-server: &server
+  environment: &environment
+    NODE_ENV: production
+    DATABASE_URL: postgres://traceproduct:traceproduct@postgres:5432/traceproduct
+    REDIS_URL: redis://redis:6379
+    PUBLIC_WEB_URL: http://localhost:3000
+    SESSION_SECRET: ${SESSION_SECRET:-local-compose-secret-with-fictional-data-only}
+    DEMO_AUTH_ENABLED: 'true'
+    STORAGE_DRIVER: s3
+    S3_ENDPOINT: http://storage:7070
+    S3_BUCKET: traceproduct
+    S3_ACCESS_KEY_ID: traceproduct
+    S3_SECRET_ACCESS_KEY: traceproduct-local
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: traceproduct
+      POSTGRES_PASSWORD: traceproduct
+      POSTGRES_DB: traceproduct
+    ports: ['127.0.0.1:55432:5432']
+    volumes: ['postgres:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U traceproduct -d traceproduct']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:56379:6379']
+    volumes: ['redis:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible storage. Any other S3 service works with the same variables.
+  storage:
+    image: versity/versitygw:v1.12.0
+    command: ['posix', '/data']
+    environment:
+      ROOT_ACCESS_KEY: traceproduct
+      ROOT_SECRET_KEY: traceproduct-local
+    ports: ['127.0.0.1:7070:7070']
+    volumes: ['storage:/data']
+
+  migrate:
+    <<: *server
+    build: { context: ., dockerfile: infrastructure/docker/Dockerfile, target: migrate }
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  seed:
+    <<: *server
+    build: { context: ., dockerfile: infrastructure/docker/Dockerfile, target: migrate }
+    command: ['node', 'database/dist/src/cli/seed.js', '--if-empty']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      storage: { condition: service_started }
+
+  api:
+    <<: *server
+    build: { context: ., dockerfile: infrastructure/docker/Dockerfile, target: api }
+    ports: ['127.0.0.1:4000:4000']
+    depends_on:
+      seed: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *server
+    build: { context: ., dockerfile: infrastructure/docker/Dockerfile, target: worker }
+    depends_on:
+      seed: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+      target: web
+      args: { API_URL: 'http://api:4000' }
+    ports: ['127.0.0.1:3000:3000']
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres:
+  redis:
+  storage:

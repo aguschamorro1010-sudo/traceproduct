@@ -1,0 +1,23 @@
+{
+  "name": "@traceproduct/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/start-workers.d.ts",
+      "default": "./dist/start-workers.js"
+    }
+  },
+  "scripts": {
+    "start": "node dist/main.js",
+    "dev": "node --watch dist/main.js"
+  },
+  "dependencies": {
+    "@traceproduct/api": "1.0.0",
+    "@traceproduct/configuration": "1.0.0",
+    "@traceproduct/database": "1.0.0",
+    "@traceproduct/storage": "1.0.0",
+    "bullmq": "^6.9.13"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@traceproduct/database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "scripts": {
+    "migrate": "node dist/src/cli/migrate.js",
+    "seed": "node dist/src/cli/seed.js"
+  },
+  "dependencies": {
+    "@traceproduct/configuration": "1.0.0",
+    "@traceproduct/domain": "1.0.0",
+    "@traceproduct/storage": "1.0.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}

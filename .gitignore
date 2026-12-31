@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.next/
+.tools/
+.data/
+*.tsbuildinfo
+storybook-static/
+test-results/
+playwright-report/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+next-env.d.ts
+
+# Personal tools and temporary files
+.claude/
+.vscode/
+.idea/
+*.log
+*.tmp
+tmp/

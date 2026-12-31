@@ -1,0 +1,51 @@
+ProductCode,Description,Category,Material,CountryOfOrigin,BatchNumber
+LUN-TS-101,Camiseta Aurora,tshirts,Algodón orgánico 100%,ES,L27-100
+LUN-TS-102,Camiseta Cobre,tshirts,Algodón 80%; Poliéster 20%,PT,L27-101
+LUN-TS-103,Camiseta Delta,tshirts,Algodón orgánico 100%,PT,L27-102
+LUN-TS-104,Camiseta Encina,tshirts,Algodón 80%; Poliéster 20%,ES,L27-103
+LUN-TS-105,Camiseta Fresno,tshirts,Algodón orgánico 100%,PT,L27-104
+LUN-TS-106,Camiseta Garza,tshirts,Algodón 80%; Poliéster 20%,PT,L27-105
+LUN-TS-107,Camiseta Horizonte,tshirts,Algodón orgánico 100%,ES,L27-106
+LUN-TS-108,Camiseta Isla,tshirts,Algodón 80%; Poliéster 20%,PT,L27-107
+LUN-TS-109,Camiseta Jara,tshirts,Algodón orgánico 100%,PT,L27-108
+LUN-TS-110,Camiseta Laguna,tshirts,Algodón 80%; Poliéster 20%,ES,L27-109
+LUN-CA-101,Camisa Aurora,shirts,Lino 55%; Algodón 45%,ES,L27-200
+LUN-CA-102,Camisa Cobre,shirts,Algodón 98%; Elastano 2%,PT,L27-201
+LUN-CA-103,Camisa Delta,shirts,Lino 55%; Algodón 45%,PT,L27-202
+LUN-CA-104,Camisa Encina,shirts,Algodón 98%; Elastano 2%,ES,L27-203
+LUN-CA-105,Camisa Fresno,shirts,Lino 55%; Algodón 45%,PT,L27-204
+LUN-CA-106,Camisa Garza,shirts,Algodón 98%; Elastano 2%,PT,L27-205
+LUN-CA-107,Camisa Horizonte,shirts,Lino 55%; Algodón 45%,ES,L27-206
+LUN-CA-108,Camisa Isla,shirts,Algodón 98%; Elastano 2%,PT,L27-207
+LUN-CA-109,Camisa Jara,shirts,Lino 55%; Algodón 45%,PT,L27-208
+LUN-CA-110,Camisa Laguna,shirts,Algodón 98%; Elastano 2%,ES,L27-209
+LUN-PU-101,Jersey Aurora,knitwear,Lana 70%; Poliéster reciclado 30%,ES,L27-300
+LUN-PU-102,Jersey Cobre,knitwear,Lana 100%,PT,L27-301
+LUN-PU-103,Jersey Delta,knitwear,Lana 70%; Poliéster reciclado 30%,PT,L27-302
+LUN-PU-104,Jersey Encina,knitwear,Lana 100%,ES,L27-303
+LUN-PU-105,Jersey Fresno,knitwear,Lana 70%; Poliéster reciclado 30%,PT,L27-304
+LUN-PU-106,Jersey Garza,knitwear,Lana 100%,PT,L27-305
+LUN-PU-107,Jersey Horizonte,knitwear,Lana 70%; Poliéster reciclado 30%,ES,L27-306
+LUN-PU-108,Jersey Isla,knitwear,Lana 100%,PT,L27-307
+LUN-PU-109,Jersey Jara,knitwear,Lana 70%; Poliéster reciclado 30%,PT,L27-308
+LUN-PU-110,Jersey Laguna,knitwear,Lana 100%,ES,L27-309
+LUN-PA-101,Pantalón Aurora,trousers,Algodón 98%; Elastano 2%,ES,L27-400
+LUN-PA-102,Pantalón Cobre,trousers,Lino 100%,PT,L27-401
+LUN-PA-103,Pantalón Delta,trousers,Algodón 98%; Elastano 2%,PT,L27-402
+LUN-PA-104,Pantalón Encina,trousers,Lino 100%,ES,L27-403
+LUN-PA-105,Pantalón Fresno,trousers,Algodón 98%; Elastano 2%,PT,L27-404
+LUN-PA-106,Pantalón Garza,trousers,Lino 100%,PT,L27-405
+LUN-PA-107,Pantalón Horizonte,trousers,Algodón 98%; Elastano 2%,ES,L27-406
+LUN-PA-108,Pantalón Isla,trousers,Lino 100%,PT,L27-407
+LUN-PA-109,Pantalón Jara,trousers,Algodón 98%; Elastano 2%,PT,L27-408
+LUN-PA-110,Pantalón Laguna,trousers,Lino 100%,ES,L27-409
+LUN-AC-101,Bufanda Aurora,accessories,Lana 60%; Algodón 40%,ES,L27-500
+LUN-AC-102,Bufanda Cobre,accessories,Algodón orgánico 100%,PT,L27-501
+LUN-AC-103,Bufanda Delta,accessories,Lana 60%; Algodón 40%,PT,L27-502
+LUN-AC-104,Bufanda Encina,accessories,Algodón orgánico 100%,ES,L27-503
+LUN-AC-105,Bufanda Fresno,accessories,Lana 60%; Algodón 40%,PT,L27-504
+LUN-AC-106,Bufanda Garza,accessories,Algodón orgánico 100%,PT,L27-505
+LUN-AC-107,Bufanda Horizonte,accessories,Lana 60%; Algodón 40%,ES,L27-506
+LUN-AC-108,Bufanda Isla,accessories,Algodón orgánico 100%,PT,L27-507
+LUN-AC-109,Bufanda Jara,accessories,Lana 60%; Algodón 40%,PT,L27-508
+LUN-AC-110,Bufanda Laguna,accessories,Algodón orgánico 100%,ES,L27-509

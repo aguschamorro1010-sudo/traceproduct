@@ -1,0 +1,10 @@
+dist
+.next
+.tools
+.data
+storybook-static
+test-results
+playwright-report
+package-lock.json
+docs/api/openapi.json
+*.csv
